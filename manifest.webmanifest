@@ -1,0 +1,16 @@
+{
+  "name": "Kalkulator Nexa",
+  "short_name": "NexaCalc",
+  "description": "Aplikasi kalkulator modern berbasis HTML, CSS, dan JavaScript.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "assets/img/logo.svg",
+      "sizes": "128x128",
+      "type": "image/svg+xml"
+    }
+  ]
+}

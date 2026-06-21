@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Nexa | Edy Gunawan</title>
+  <meta name="description" content="Kalkulator Nexa adalah aplikasi kalkulator modern berbasis HTML, CSS, dan JavaScript dengan fitur kalkulator standar, ilmiah, konversi satuan, BMI, pinjaman, riwayat, dan export data.">
+  <meta name="theme-color" content="#111827">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/logo.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <aside class="sidebar glass-panel">
+      <a class="brand" href="#calculator" aria-label="Kalkulator Nexa">
+        <img src="assets/img/logo.svg" alt="Logo Kalkulator Nexa" class="brand-logo">
+        <span>
+          <strong>Kalkulator Nexa</strong>
+          <small>Edy Gunawan</small>
+        </span>
+      </a>
+
+      <nav class="navigation" aria-label="Menu utama">
+        <button class="nav-link active" data-tab="calculator" type="button">Kalkulator</button>
+        <button class="nav-link" data-tab="converter" type="button">Konverter</button>
+        <button class="nav-link" data-tab="bmi" type="button">BMI</button>
+        <button class="nav-link" data-tab="loan" type="button">Pinjaman</button>
+        <button class="nav-link" data-tab="history" type="button">Riwayat</button>
+      </nav>
+
+      <section class="mini-card">
+        <span class="mini-label">Mode sudut</span>
+        <div class="segmented" role="group" aria-label="Mode sudut">
+          <button class="segment active" type="button" data-angle="deg">DEG</button>
+          <button class="segment" type="button" data-angle="rad">RAD</button>
+        </div>
+      </section>
+
+      <section class="mini-card">
+        <span class="mini-label">Penyimpanan</span>
+        <strong id="historyCount">0 riwayat</strong>
+        <small>Data tersimpan otomatis di browser.</small>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar glass-panel">
+        <div>
+          <p class="eyebrow">Aplikasi kalkulator modern</p>
+          <h1 id="pageTitle">Kalkulator Futuristik</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" type="button" id="themeToggle" aria-label="Ganti tema">☾</button>
+          <div class="profile-chip" title="Profile">
+            <img src="assets/img/profile-icon.svg" alt="Ikon profil" class="profile-icon">
+            <span>Edy Gunawan</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="tab-panel active" id="calculator" aria-labelledby="pageTitle">
+        <div class="calculator-grid">
+          <section class="calculator-card glass-panel">
+            <div class="display-area" aria-live="polite">
+              <div class="expression" id="expressionDisplay">0</div>
+              <div class="result" id="resultDisplay">0</div>
+            </div>
+
+            <div class="quick-row">
+              <button type="button" class="quick-btn" data-command="memoryClear">MC</button>
+              <button type="button" class="quick-btn" data-command="memoryRecall">MR</button>
+              <button type="button" class="quick-btn" data-command="memoryAdd">M+</button>
+              <button type="button" class="quick-btn" data-command="memorySubtract">M-</button>
+              <button type="button" class="quick-btn" data-command="copyResult">Copy</button>
+            </div>
+
+            <div class="keypad" aria-label="Tombol kalkulator">
+              <button type="button" class="key danger" data-command="clear">AC</button>
+              <button type="button" class="key" data-command="delete">⌫</button>
+              <button type="button" class="key" data-command="percent">%</button>
+              <button type="button" class="key operator" data-input="/">÷</button>
+
+              <button type="button" class="key scientific" data-input="sin(">sin</button>
+              <button type="button" class="key scientific" data-input="cos(">cos</button>
+              <button type="button" class="key scientific" data-input="tan(">tan</button>
+              <button type="button" class="key operator" data-input="*">×</button>
+
+              <button type="button" class="key" data-input="7">7</button>
+              <button type="button" class="key" data-input="8">8</button>
+              <button type="button" class="key" data-input="9">9</button>
+              <button type="button" class="key operator" data-input="-">−</button>
+
+              <button type="button" class="key scientific" data-input="sqrt(">√</button>
+              <button type="button" class="key scientific" data-input="log(">log</button>
+              <button type="button" class="key scientific" data-input="ln(">ln</button>
+              <button type="button" class="key operator" data-input="+">+</button>
+
+              <button type="button" class="key" data-input="4">4</button>
+              <button type="button" class="key" data-input="5">5</button>
+              <button type="button" class="key" data-input="6">6</button>
+              <button type="button" class="key scientific" data-input="^">xʸ</button>
+
+              <button type="button" class="key scientific" data-input="(">(</button>
+              <button type="button" class="key scientific" data-input=")">)</button>
+              <button type="button" class="key scientific" data-input="pi">π</button>
+              <button type="button" class="key scientific" data-input="e">e</button>
+
+              <button type="button" class="key" data-input="1">1</button>
+              <button type="button" class="key" data-input="2">2</button>
+              <button type="button" class="key" data-input="3">3</button>
+              <button type="button" class="key scientific" data-input="!">x!</button>
+
+              <button type="button" class="key wide" data-input="0">0</button>
+              <button type="button" class="key" data-input=".">.</button>
+              <button type="button" class="key equals" data-command="equals">=</button>
+            </div>
+          </section>
+
+          <aside class="info-column">
+            <section class="glass-panel insight-card">
+              <p class="eyebrow">Ringkasan</p>
+              <h2 id="lastResult">0</h2>
+              <span>Hasil terakhir</span>
+            </section>
+            <section class="glass-panel formula-card">
+              <h3>Contoh formula</h3>
+              <button type="button" data-formula="sqrt(144)+25">√144 + 25</button>
+              <button type="button" data-formula="sin(30)+cos(60)">sin(30) + cos(60)</button>
+              <button type="button" data-formula="(1500000*12)/100">12% dari 1.500.000</button>
+              <button type="button" data-formula="2^8+10!">2^8 + 10!</button>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="converter">
+        <div class="panel-grid">
+          <section class="glass-panel form-card">
+            <p class="eyebrow">Konverter satuan</p>
+            <h2>Konversi cepat</h2>
+            <label for="convertType">Jenis konversi</label>
+            <select id="convertType">
+              <option value="length">Panjang</option>
+              <option value="mass">Berat/Massa</option>
+              <option value="temperature">Suhu</option>
+              <option value="area">Luas</option>
+              <option value="volume">Volume</option>
+            </select>
+            <label for="convertValue">Nilai</label>
+            <input id="convertValue" type="number" inputmode="decimal" value="1" step="any">
+            <div class="split-row">
+              <div>
+                <label for="convertFrom">Dari</label>
+                <select id="convertFrom"></select>
+              </div>
+              <div>
+                <label for="convertTo">Ke</label>
+                <select id="convertTo"></select>
+              </div>
+            </div>
+            <button type="button" class="primary-btn" id="convertBtn">Konversi</button>
+          </section>
+          <section class="glass-panel result-card">
+            <p class="eyebrow">Hasil konversi</p>
+            <h2 id="convertResult">1 meter = 100 centimeter</h2>
+            <p id="convertDetail">Gunakan angka desimal untuk hasil yang lebih presisi.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="bmi">
+        <div class="panel-grid">
+          <section class="glass-panel form-card">
+            <p class="eyebrow">Kalkulator kesehatan</p>
+            <h2>Hitung BMI</h2>
+            <label for="weightInput">Berat badan (kg)</label>
+            <input id="weightInput" type="number" inputmode="decimal" value="60" min="1" step="0.1">
+            <label for="heightInput">Tinggi badan (cm)</label>
+            <input id="heightInput" type="number" inputmode="decimal" value="165" min="1" step="0.1">
+            <button type="button" class="primary-btn" id="bmiBtn">Hitung BMI</button>
+          </section>
+          <section class="glass-panel result-card">
+            <p class="eyebrow">Hasil BMI</p>
+            <h2 id="bmiResult">22.04</h2>
+            <p id="bmiCategory">Kategori: Normal</p>
+            <div class="progress-shell"><span id="bmiBar" style="width:44%"></span></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="loan">
+        <div class="panel-grid">
+          <section class="glass-panel form-card">
+            <p class="eyebrow">Simulasi finansial</p>
+            <h2>Kalkulator Pinjaman</h2>
+            <label for="loanPrincipal">Jumlah pinjaman (Rp)</label>
+            <input id="loanPrincipal" type="number" inputmode="numeric" value="10000000" min="0">
+            <label for="loanRate">Bunga per tahun (%)</label>
+            <input id="loanRate" type="number" inputmode="decimal" value="12" min="0" step="0.1">
+            <label for="loanMonths">Tenor (bulan)</label>
+            <input id="loanMonths" type="number" inputmode="numeric" value="12" min="1">
+            <button type="button" class="primary-btn" id="loanBtn">Hitung Cicilan</button>
+          </section>
+          <section class="glass-panel result-card">
+            <p class="eyebrow">Estimasi</p>
+            <h2 id="loanMonthly">Rp888.488</h2>
+            <p id="loanTotal">Total pembayaran: Rp10.661.856</p>
+            <p id="loanInterest">Total bunga: Rp661.856</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="history">
+        <section class="glass-panel history-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Riwayat kalkulasi</p>
+              <h2>Aktivitas Perhitungan</h2>
+            </div>
+            <div class="history-actions">
+              <button type="button" class="outline-btn" id="exportHistory">Export CSV</button>
+              <button type="button" class="outline-btn danger-text" id="clearHistory">Hapus Semua</button>
+            </div>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <footer class="watermark">
+    © <span id="year"></span> Edy Gunawan · Kalkulator Nexa
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
